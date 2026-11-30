@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slides</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eeede8;color:#1c1c1a;font:16px system-ui,sans-serif}main{max-width:1060px;margin:auto;padding:clamp(16px,4vw,50px)}header{font-size:.8rem;letter-spacing:.09em;text-transform:uppercase}h1{font-size:clamp(1.3rem,3vw,2.1rem);margin:12px 0 20px}nav,footer{display:flex;gap:9px;flex-wrap:wrap}a,button{font:inherit;color:inherit;border:1px solid #292929;background:#fff;padding:8px 12px;text-decoration:none;cursor:pointer}a[aria-current]{background:#222;color:#fff}.paper{background:#fff;margin:18px 0;padding:clamp(22px,6vw,66px);border:1px solid #c2c1bb;box-shadow:5px 5px 0 #d7d6d0;min-height:390px}.lens{font-family:'Segoe Print','Bradley Hand',cursive;font-size:1.12rem}h2{font:normal clamp(2rem,5vw,4.4rem)/1.05 Georgia,serif;margin:15px 0 23px;max-width:17ch}.lead{max-width:58ch;line-height:1.55;font-size:1.12rem}.sketch{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:24px 0}.sketch span{border:1px solid;padding:8px 12px}.check{border-top:1px solid #ccc;padding-top:13px;line-height:1.5}footer{justify-content:space-between;align-items:center}button:disabled{opacity:.4;cursor:default}@media print{nav,footer{display:none}.paper,.paper[hidden]{display:block;break-after:page;box-shadow:none}}
+.library-root>summary,.library-branch>summary{cursor:pointer;width:fit-content}
+.library-root>summary{list-style:none;border:1px solid #292929;background:#fff;padding:8px 12px;font-size:1.3rem}
+.library-root>summary::-webkit-details-marker{display:none}
+.library-tree{margin:15px 0 24px}
+.library-tree h2{font:600 1.15rem system-ui;margin:0 0 8px}
+.library-tree ul{list-style:none;margin:0 0 0 8px;padding-left:15px;border-left:1px solid #aaa}
+.library-tree li{padding:5px 0}
+.library-tree a{display:inline-block;margin-top:4px}
+.library-root:has(#simulations:not([open])) #deck,
+.library-root:has(#business:not([open])) #business-deck{display:none}
+body{padding-bottom:65px}
+.ribbon{position:fixed;z-index:2;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:6px 14px;flex-wrap:wrap;align-items:center;padding:7px 12px calc(7px + env(safe-area-inset-bottom));background:#222;color:#fff;font-size:.75rem}
+.ribbon a{padding:0;border:none;background:none;text-decoration:underline}
+.editor label{display:block;font-size:.9rem;margin-bottom:5px}
+.editor input,.editor textarea{display:block;width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #aaa;padding:8px;margin-bottom:16px}
+.editor input{font:1.6rem Georgia,serif}.editor textarea{min-height:170px;resize:vertical;line-height:1.5}
+.editor output{display:block;margin-top:12px;font-size:.85rem}
+@media print{.ribbon{display:none}}
+@media print{.library-tree,.library-root>summary{display:none}}
+</style>
+<main>
+<details class="library-root" id="library">
+<summary aria-label="Ancient Libraries">📖</summary>
+<nav class="library-tree" aria-label="Library tree" style="display:block">
+<h2>Slide Center</h2>
+<ul>
+<li><details class="library-branch" id="simulations">
+<summary>How to Prototype?</summary>
+<ul><li><a href="#aesthetics" id="open-deck">The Art of Game Design</a></li></ul>
+</details></li>
+<li><details class="library-branch" id="business">
+<summary>How to Present?</summary>
+<ul><li><a href="#sorbon-sales-club">Your Idea</a></li></ul>
+</details></li>
+</ul>
+</nav>
+<div id="deck" hidden>
+<nav id="slide-tabs" aria-label="Slides">
+<a href="#aesthetics">Aesthetics</a><a href="#story">Story</a><a href="#technology">Technology</a><a href="#mechanics">Mechanics</a>
+</nav>
+<section class="paper" id="aesthetics">
+<div class="lens">Aesthetics</div><h2 tabindex="-1">What will it look and feel like?</h2>
+<p class="lead">Sketch the screen where the player makes a decision. Give the current state, available actions, and consequences distinct places on the page.</p>
+<div class="sketch"><span>Current state</span><span>Decision controls</span><span>Outcome and feedback</span></div>
+<p class="check"><strong>Whiteboard task.</strong> Draw one screen and mark what the player should notice first.</p>
+</section>
+<section class="paper" id="story" hidden>
+<div class="lens">Story</div><h2 tabindex="-1">What has happened?</h2>
+<p class="lead">Explain the situation that brought the player here. Give them a role, a goal, and a constraint that makes the next decision matter.</p>
+<div class="sketch"><span>Triggering event</span> → <span>Player's role</span> → <span>Decision at stake</span></div>
+<p class="check"><strong>Whiteboard task.</strong> Write the opening briefing in three sentences.</p>
+</section>
+<section class="paper" id="technology" hidden>
+<div class="lens">Technology</div><h2 tabindex="-1">How is it possible?</h2>
+<p class="lead">Define what data enters the simulator and how it becomes a new state and a measurable result. Save the settings and random seed so each run can be replayed.</p>
+<div class="sketch"><span>Data and assumptions</span> → <span>Simulation engine</span> → <span>Run log and KPIs</span></div>
+<p class="check"><strong>Whiteboard task.</strong> Trace one input from its source to a result on screen.</p>
+</section>
+<section class="paper" id="mechanics" hidden>
+<div class="lens">Mechanics</div><h2 tabindex="-1">How do decisions collide?</h2>
+<p class="lead">Specify what happens when two decisions compete for the same resource, change each other's payoff, or create a delayed consequence. Define which rule resolves the conflict.</p>
+<div class="sketch"><span>Decision A + Decision B</span> → <span>Resolution rule</span> → <span>New state and payoffs</span></div>
+<p class="check"><strong>Whiteboard task.</strong> Run each decision alone, then together, and explain what changes.</p>
+</section>
+<footer><button id="prev">Previous</button><output id="counter" aria-live="polite"></output><button id="next">Next</button></footer>
+</div>
+<div id="business-deck" hidden>
+
+<section class="paper editor" aria-label="Business slide editor">
+<label for="business-title">Slide title</label>
+<input id="business-title" type="text">
+<label for="business-body">Slide content</label>
+<textarea id="business-body"></textarea>
+<footer>
+<button id="business-prev" type="button">Previous</button>
+<output id="business-counter"></output>
+<button id="business-next" type="button">Next</button>
+<button id="business-add" type="button">Add slide</button>
+</footer>
+<output id="business-status" role="status"></output>
+</section>
+</div>
+</details>
+</main>
+<footer class="ribbon">
+<span>Slide Center / December 2026 Pre-production</span>
+<a href="https://hamidreza-mohammadiha.github.io/Me/">Home page</a>
+</footer>
+<script>
+const slides = [...document.querySelectorAll('#deck .paper')];
+const links = [...document.querySelectorAll('#slide-tabs a')];
+const previous = document.querySelector('#prev');
+const next = document.querySelector('#next');
+const counter = document.querySelector('#counter');
+const library = document.querySelector('#library');
+const simulations = document.querySelector('#simulations');
+const deck = document.querySelector('#deck');
+const business = document.querySelector('#business');
+const businessDeck = document.querySelector('#business-deck');
+const titleInput = document.querySelector('#business-title');
+const bodyInput = document.querySelector('#business-body');
+const businessPrevious = document.querySelector('#business-prev');
+const businessNext = document.querySelector('#business-next');
+const businessCounter = document.querySelector('#business-counter');
+const businessStatus = document.querySelector('#business-status');
+const storageKey = 'slide-center.sorbon-sales-club.slides.v1';
+const sorbonDraft = [
+  {
+    "title": "",
+    "body": "",
+    "draftId": "sorbon-prd-v2"
+  },
+  {
+    "title": "",
+    "body": "",
+    "draftId": "sorbon-prd-v2"
+  },
+  {
+    "title": "",
+    "body": "",
+    "draftId": "sorbon-prd-v2"
+  },
+  {
+    "title": "",
+    "body": "",
+    "draftId": "sorbon-prd-v2"
+  },
+  {
+    "title": "",
+    "body": "",
+    "draftId": "sorbon-prd-v2"
+  },
+  {
+    "title": "",
+    "body": "",
+    "draftId": "sorbon-prd-v2"
+  },
+  {
+    "title": "",
+    "body": "",
+    "draftId": "sorbon-prd-v2"
+  }
+];
+let businessSlides = [...sorbonDraft];
+let businessIndex = 0;
+try {
+  const saved = JSON.parse(localStorage.getItem(storageKey));
+  if (Array.isArray(saved) && saved.length && saved.every(slide =>
+    typeof slide?.title === 'string' && typeof slide?.body === 'string')) {
+    const isEmptyStarter = saved.length === 1 &&
+      saved[0].title === 'Sorbon Sales Club Platform' && saved[0].body === '';
+    if (!isEmptyStarter) {
+      businessSlides = saved.some(slide => slide.draftId === 'sorbon-prd-v2')
+        ? saved : [...saved, ...sorbonDraft];
+    }
+  }
+} catch {
+  businessStatus.textContent = 'Saved slides could not be loaded.';
+}
+function renderBusinessSlide() {
+  const slide = businessSlides[businessIndex];
+  titleInput.value = slide.title;
+  bodyInput.value = slide.body;
+  businessCounter.textContent = (businessIndex + 1) + ' / ' + businessSlides.length;
+  businessPrevious.disabled = businessIndex === 0;
+  businessNext.disabled = businessIndex === businessSlides.length - 1;
+}
+function saveBusinessSlides() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(businessSlides));
+    businessStatus.textContent = 'Saved in this browser.';
+  } catch {
+    businessStatus.textContent = 'Browser storage is unavailable. Edits are kept for this session.';
+  }
+}
+function updateBusinessSlide() {
+  businessSlides[businessIndex] = { ...businessSlides[businessIndex], title: titleInput.value, body: bodyInput.value };
+  saveBusinessSlides();
+}
+titleInput.addEventListener('input', updateBusinessSlide);
+bodyInput.addEventListener('input', updateBusinessSlide);
+businessPrevious.onclick = () => {
+  businessIndex--;
+  renderBusinessSlide();
+};
+businessNext.onclick = () => {
+  businessIndex++;
+  renderBusinessSlide();
+};
+document.querySelector('#business-add').onclick = () => {
+  businessSlides.push({ title: '', body: '' });
+  businessIndex = businessSlides.length - 1;
+  renderBusinessSlide();
+  saveBusinessSlides();
+  titleInput.focus();
+};
+renderBusinessSlide();
+let index = 0;
+function render(focus = false) {
+  const isBusiness = location.hash === '#sorbon-sales-club';
+  businessDeck.hidden = !isBusiness;
+  if (isBusiness) {
+    library.open = true;
+    business.open = true;
+    if (focus) titleInput.focus({preventScroll:true});
+  }
+  const target = slides.findIndex(slide => '#' + slide.id === location.hash);
+  if (target !== -1) {
+    library.open = true;
+    simulations.open = true;
+    deck.hidden = false;
+  } else {
+    deck.hidden = true;
+  }
+  index = Math.max(0, target);
+  slides.forEach((slide, i) => {
+    slide.hidden = i !== index;
+    if (i === index) links[i].setAttribute('aria-current', 'page');
+    else links[i].removeAttribute('aria-current');
+  });
+  counter.textContent = (index + 1) + ' / ' + slides.length;
+  previous.disabled = index === 0;
+  next.disabled = index === slides.length - 1;
+  if (focus && target !== -1) slides[index].querySelector('h2').focus({preventScroll:true});
+}
+function move(offset) {
+  const slide = slides[index + offset];
+  if (slide) location.hash = slide.id;
+}
+previous.onclick = () => move(-1);
+next.onclick = () => move(1);
+window.addEventListener('hashchange', () => render(true));
+window.addEventListener('keydown', event => {
+  if (!library.open || !simulations.open || deck.hidden) return;
+  if (event.key === 'ArrowLeft') move(-1);
+  if (event.key === 'ArrowRight') move(1);
+});
+render();
+</script>
+</html>
