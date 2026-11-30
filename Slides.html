@@ -13,42 +13,70 @@
 .library-tree ul{list-style:none;margin:0 0 0 8px;padding-left:15px;border-left:1px solid #aaa}
 .library-tree li{padding:5px 0}
 .library-tree a{display:inline-block;margin-top:4px}
-.library-root:has(#simulations:not([open])) #deck,
-.library-root:has(#business:not([open])) #business-deck{display:none}
+ .library-root:has(#simulations:not([open])) #slide-view[data-branch="simulations"],
+.library-root:has(#design:not([open])) #slide-view[data-branch="design"],
+.library-root:has(#business:not([open])) #slide-view[data-branch="business"]{display:none}
 body{padding-bottom:65px}
 .ribbon{position:fixed;z-index:2;bottom:0;left:0;right:0;display:flex;justify-content:center;gap:6px 14px;flex-wrap:wrap;align-items:center;padding:7px 12px calc(7px + env(safe-area-inset-bottom));background:#222;color:#fff;font-size:.75rem}
 .ribbon a{padding:0;border:none;background:none;text-decoration:underline}
-.editor label{display:block;font-size:.9rem;margin-bottom:5px}
-.editor input,.editor textarea{display:block;width:100%;font:inherit;color:inherit;background:#fff;border:1px solid #aaa;padding:8px;margin-bottom:16px}
-.editor input{font:1.6rem Georgia,serif}.editor textarea{min-height:170px;resize:vertical;line-height:1.5}
-.editor output{display:block;margin-top:12px;font-size:.85rem}
 @media print{.ribbon{display:none}}
 @media print{.library-tree,.library-root>summary{display:none}}
+.format{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.format button{font-size:.82rem;padding:5px 8px}
+.format [data-value="#164c9c"]{color:#164c9c}.format [data-value="#a42330"]{color:#a42330}
+#slide-content{min-height:225px;line-height:1.55;overflow-wrap:anywhere}
+#slide-content:focus{outline:1px dashed #aaa;outline-offset:8px}
+#slide-content:empty::before{content:"Write here";color:#676767;pointer-events:none}
+#status{display:block;margin-top:9px;font-size:.8rem}
+[hidden]{display:none!important}
+@media print{.format,#status{display:none}}
 </style>
 <main>
 <details class="library-root" id="library">
 <summary aria-label="Ancient Libraries">📚</summary>
 <nav class="library-tree" aria-label="Library tree" style="display:block">
-<h2>Ancient Libraries</h2>
+<h2>Libraries</h2>
 <ul>
 <li>1.1 Mathematics</li>
 <li>1.2 Physics</li>
 <li>1.3 Statistics</li>
 <li><details class="library-branch" id="simulations">
 <summary>1.4 Simulations</summary>
-<ul><li><a href="#aesthetics" id="open-deck">1.4.1 Data-Driven Product Simulation Design</a></li></ul>
+<ul><li><a href="#aesthetics" id="open-deck">1.4.1 Simulation Design Tetrad</a></li></ul>
+</details></li>
+<li><details class="library-branch" id="design">
+<summary>1.5 Design</summary>
+<ul><li><a href="#design-draft">1.5.1 Draft</a></li></ul>
 </details></li>
 <li><details class="library-branch" id="business">
-<summary>1.5. Business</summary>
-<ul><li><a href="#sorbon-sales-club">1.5.1. Sorbon Sales Club Platform</a></li></ul>
+<summary>1.6 Business</summary>
+<ul><li><a href="#sorbon-sales-club">1.6.1 Sorbon Sales Club Platform</a></li></ul>
 </details></li>
 </ul>
 </nav>
-<div id="deck" hidden>
-<h1>Data-Driven Product Simulation Design</h1>
-<nav id="slide-tabs" aria-label="Slides">
-<a href="#aesthetics">Aesthetics</a><a href="#story">Story</a><a href="#technology">Technology</a><a href="#mechanics">Mechanics</a>
-</nav>
+<div id="slide-view" hidden>
+<h1 id="deck-title"></h1>
+<nav id="slide-tabs" aria-label="Slides"></nav>
+<div class="format" aria-label="Text formatting">
+<button data-command="bold"><b>Bold</b></button>
+<button data-command="italic"><i>Italic</i></button>
+<button data-command="underline"><u>Underline</u></button>
+<button data-command="strikeThrough"><s>Strike</s></button>
+<button data-command="fontSize" data-value="5">Large</button>
+<button data-command="fontSize" data-value="3">Medium</button>
+<button data-command="fontSize" data-value="2">Small</button>
+<button data-command="foreColor" data-value="#1c1c1a">Dark</button>
+<button data-command="foreColor" data-value="#164c9c">Blue</button>
+<button data-command="foreColor" data-value="#a42330">Red</button>
+</div>
+<section class="paper">
+<div class="lens" id="slide-lens"></div>
+<div id="slide-content" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Slide content" spellcheck="true"></div>
+</section>
+<footer><button id="prev">Previous</button><output id="counter" aria-live="polite"></output><button id="next">Next</button><button id="add-slide" hidden>Add slide</button></footer>
+<output id="status" role="status"></output>
+</div>
+<template id="simulation-source">
 <section class="paper" id="aesthetics">
 <div class="lens">Aesthetics</div><h2 tabindex="-1">What will it look and feel like?</h2>
 <p class="lead">Sketch the screen where the player makes a decision. Give the current state, available actions, and consequences distinct places on the page.</p>
@@ -73,24 +101,7 @@ body{padding-bottom:65px}
 <div class="sketch"><span>Decision A + Decision B</span> → <span>Resolution rule</span> → <span>New state and payoffs</span></div>
 <p class="check"><strong>Whiteboard task.</strong> Run each decision alone, then together, and explain what changes.</p>
 </section>
-<footer><button id="prev">Previous</button><output id="counter" aria-live="polite"></output><button id="next">Next</button></footer>
-</div>
-<div id="business-deck" hidden>
-<h1>Sorbon Sales Club Platform</h1>
-<section class="paper editor" aria-label="Business slide editor">
-<label for="business-title">Slide title</label>
-<input id="business-title" type="text">
-<label for="business-body">Slide content</label>
-<textarea id="business-body"></textarea>
-<footer>
-<button id="business-prev" type="button">Previous</button>
-<output id="business-counter"></output>
-<button id="business-next" type="button">Next</button>
-<button id="business-add" type="button">Add slide</button>
-</footer>
-<output id="business-status" role="status"></output>
-</section>
-</div>
+</template>
 </details>
 </main>
 <footer class="ribbon">
@@ -98,23 +109,6 @@ body{padding-bottom:65px}
 <a href="https://hamidreza-mohammadiha.github.io/Me/">Home page</a>
 </footer>
 <script>
-const slides = [...document.querySelectorAll('#deck .paper')];
-const links = [...document.querySelectorAll('#slide-tabs a')];
-const previous = document.querySelector('#prev');
-const next = document.querySelector('#next');
-const counter = document.querySelector('#counter');
-const library = document.querySelector('#library');
-const simulations = document.querySelector('#simulations');
-const deck = document.querySelector('#deck');
-const business = document.querySelector('#business');
-const businessDeck = document.querySelector('#business-deck');
-const titleInput = document.querySelector('#business-title');
-const bodyInput = document.querySelector('#business-body');
-const businessPrevious = document.querySelector('#business-prev');
-const businessNext = document.querySelector('#business-next');
-const businessCounter = document.querySelector('#business-counter');
-const businessStatus = document.querySelector('#business-status');
-const storageKey = 'slide-center.sorbon-sales-club.slides.v1';
 const sorbonDraft = [
   {
     "title": "Sales Growth Platform",
@@ -152,97 +146,171 @@ const sorbonDraft = [
     "draftId": "sorbon-prd-v2"
   }
 ];
-let businessSlides = [...sorbonDraft];
-let businessIndex = 0;
+const byId = id => document.getElementById(id);
+const editable = byId('slide-content');
+const status = byId('status');
+const storageKey = 'slide-center.rich-slides.v1';
+let saved = {};
+let legacy = [];
 try {
-  const saved = JSON.parse(localStorage.getItem(storageKey));
-  if (Array.isArray(saved) && saved.length && saved.every(slide =>
-    typeof slide?.title === 'string' && typeof slide?.body === 'string')) {
-    const isEmptyStarter = saved.length === 1 &&
-      saved[0].title === 'Sorbon Sales Club Platform' && saved[0].body === '';
-    if (!isEmptyStarter) {
-      businessSlides = saved.some(slide => slide.draftId === 'sorbon-prd-v2')
-        ? saved : [...saved, ...sorbonDraft];
+  saved = JSON.parse(localStorage.getItem(storageKey)) || {};
+  legacy = JSON.parse(localStorage.getItem('slide-center.sorbon-sales-club.slides.v1')) || [];
+} catch {
+  status.textContent = 'Saved slides could not be loaded.';
+}
+
+function clean(html) {
+  const template = document.createElement('template');
+  template.innerHTML = html;
+  const allowed = new Set('H2 P DIV SPAN B I U S STRIKE STRONG EM BR FONT'.split(' '));
+  for (const node of template.content.querySelectorAll('*')) {
+    if (!allowed.has(node.tagName)) {
+      node.remove();
+      continue;
+    }
+    const cls = node.className;
+    const color = node.getAttribute('color');
+    const size = node.getAttribute('size');
+    for (const attr of [...node.attributes]) node.removeAttribute(attr.name);
+    if (['lead', 'sketch', 'check'].includes(cls)) node.className = cls;
+    if (node.tagName === 'FONT') {
+      if (['#1c1c1a', '#164c9c', '#a42330'].includes(color?.toLowerCase())) node.setAttribute('color', color);
+      if (['2', '3', '5'].includes(size)) node.setAttribute('size', size);
     }
   }
-} catch {
-  businessStatus.textContent = 'Saved slides could not be loaded.';
+  return template.innerHTML;
 }
-function renderBusinessSlide() {
-  const slide = businessSlides[businessIndex];
-  titleInput.value = slide.title;
-  bodyInput.value = slide.body;
-  businessCounter.textContent = (businessIndex + 1) + ' / ' + businessSlides.length;
-  businessPrevious.disabled = businessIndex === 0;
-  businessNext.disabled = businessIndex === businessSlides.length - 1;
-}
-function saveBusinessSlides() {
-  try {
-    localStorage.setItem(storageKey, JSON.stringify(businessSlides));
-    businessStatus.textContent = 'Saved in this browser.';
-  } catch {
-    businessStatus.textContent = 'Browser storage is unavailable. Edits are kept for this session.';
+
+const simSlides = [...byId('simulation-source').content.querySelectorAll('section')].map(section => {
+  const label = section.querySelector('.lens').textContent;
+  section.querySelector('.lens').remove();
+  return { id: section.id, label, html: section.innerHTML };
+});
+const labels = ['Vision', 'Clubs', 'Workflow', 'Roles', 'Rules', 'MVP', 'Metrics'];
+const validLegacy = Array.isArray(legacy) ? legacy.filter(slide =>
+  typeof slide?.title === 'string' && typeof slide?.body === 'string') : [];
+const starter = validLegacy.length === 1 &&
+  validLegacy[0].title === 'Sorbon Sales Club Platform' && !validLegacy[0].body;
+const source = !validLegacy.length || starter ? sorbonDraft :
+  validLegacy.some(slide => slide.draftId === 'sorbon-prd-v2') ? validLegacy : [...validLegacy, ...sorbonDraft];
+let draftIndex = 0;
+const businessSlides = source.map((slide, i) => {
+  const heading = document.createElement('h2');
+  heading.textContent = slide.title;
+  const wrapper = document.createElement('div');
+  for (const paragraph of slide.body.split('\n')) {
+    const line = document.createElement('p');
+    line.textContent = paragraph;
+    if (!paragraph) line.append(document.createElement('br'));
+    wrapper.append(line);
+  }
+  return { id: 'sorbon-slide-' + (i + 1),
+    label: slide.draftId ? labels[draftIndex++] || 'Slide' : slide.title.trim().split(/\s+/)[0] || 'Slide',
+    html: heading.outerHTML + wrapper.outerHTML };
+});
+if (Array.isArray(saved.extra)) {
+  for (const slide of saved.extra) {
+    if (typeof slide?.id === 'string' && /^sorbon-added-\d+$/.test(slide.id)) {
+      businessSlides.push({ id: slide.id, label: 'Slide', html: '' });
+    }
   }
 }
-function updateBusinessSlide() {
-  businessSlides[businessIndex] = { ...businessSlides[businessIndex], title: titleInput.value, body: bodyInput.value };
-  saveBusinessSlides();
-}
-titleInput.addEventListener('input', updateBusinessSlide);
-bodyInput.addEventListener('input', updateBusinessSlide);
-businessPrevious.onclick = () => {
-  businessIndex--;
-  renderBusinessSlide();
-};
-businessNext.onclick = () => {
-  businessIndex++;
-  renderBusinessSlide();
-};
-document.querySelector('#business-add').onclick = () => {
-  businessSlides.push({ title: '', body: '' });
-  businessIndex = businessSlides.length - 1;
-  renderBusinessSlide();
-  saveBusinessSlides();
-  titleInput.focus();
-};
-renderBusinessSlide();
-let index = 0;
-function render(focus = false) {
-  const isBusiness = location.hash === '#sorbon-sales-club';
-  businessDeck.hidden = !isBusiness;
-  if (isBusiness) {
-    library.open = true;
-    business.open = true;
-    if (focus) titleInput.focus({preventScroll:true});
-  }
-  const target = slides.findIndex(slide => '#' + slide.id === location.hash);
-  if (target !== -1) {
-    library.open = true;
-    simulations.open = true;
-    deck.hidden = false;
-  } else {
-    deck.hidden = true;
-  }
-  index = Math.max(0, target);
-  slides.forEach((slide, i) => {
-    slide.hidden = i !== index;
-    if (i === index) links[i].setAttribute('aria-current', 'page');
-    else links[i].removeAttribute('aria-current');
-  });
-  counter.textContent = (index + 1) + ' / ' + slides.length;
-  previous.disabled = index === 0;
-  next.disabled = index === slides.length - 1;
-  if (focus && target !== -1) slides[index].querySelector('h2').focus({preventScroll:true});
+const designSlides = ['Title', 'Context', 'Goal', 'Audience', 'Approach', 'Evidence', 'Decisions', 'Next'].map((label, i) =>
+  ({ id: i ? 'design-' + label.toLowerCase() : 'design-draft', label, html: '' }));
+const decks = [
+  { title: 'Data-Driven Product Simulation Design', branch: 'simulations', slides: simSlides },
+  { title: 'Draft', branch: 'design', slides: designSlides },
+  { title: 'Sorbon Sales Club Platform', branch: 'business', slides: businessSlides }
+];
+
+let activeDeck;
+let active;
+let selectionRange;
+function render() {
+  const route = location.hash.slice(1);
+  const id = route === 'sorbon-sales-club' ? businessSlides[0].id : route;
+  activeDeck = decks.find(deck => deck.slides.some(slide => slide.id === id));
+  byId('slide-view').hidden = !activeDeck;
+  selectionRange = null;
+  if (!activeDeck) { active = null; return; }
+  byId('slide-view').dataset.branch = activeDeck.branch;
+  const slides = activeDeck.slides;
+  const index = slides.findIndex(slide => slide.id === id);
+  active = slides[index];
+  byId('library').open = true;
+  byId(activeDeck.branch).open = true;
+  byId('deck-title').textContent = activeDeck.title;
+  byId('slide-lens').textContent = active.label;
+  editable.innerHTML = clean(typeof saved[active.id] === 'string' ? saved[active.id] : active.html);
+  byId('slide-tabs').replaceChildren(...slides.map(slide => {
+    const link = document.createElement('a');
+    link.href = '#' + slide.id;
+    link.textContent = slide.label;
+    if (slide === active) link.setAttribute('aria-current', 'page');
+    return link;
+  }));
+  byId('counter').textContent = (index + 1) + ' / ' + slides.length;
+  byId('prev').disabled = index === 0;
+  byId('next').disabled = index === slides.length - 1;
+  byId('add-slide').hidden = activeDeck.branch !== 'business';
 }
 function move(offset) {
-  const slide = slides[index + offset];
+  if (!activeDeck || !byId('library').open || !byId(activeDeck.branch).open) return;
+  const slide = activeDeck.slides[activeDeck.slides.indexOf(active) + offset];
   if (slide) location.hash = slide.id;
 }
-previous.onclick = () => move(-1);
-next.onclick = () => move(1);
-window.addEventListener('hashchange', () => render(true));
+function save() {
+  if (!active) return;
+  saved[active.id] = clean(editable.innerHTML);
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(saved));
+    status.textContent = 'Saved in this browser.';
+  } catch {
+    status.textContent = 'Browser storage unavailable. Edits are kept for this session.';
+  }
+}
+editable.addEventListener('input', save);
+editable.addEventListener('paste', event => {
+  event.preventDefault();
+  document.execCommand('insertText', false, event.clipboardData.getData('text/plain'));
+  save();
+});
+editable.addEventListener('drop', event => event.preventDefault());
+document.addEventListener('selectionchange', () => {
+  const selection = getSelection();
+  if (selection.rangeCount && editable.contains(selection.getRangeAt(0).commonAncestorContainer)) {
+    selectionRange = selection.getRangeAt(0).cloneRange();
+  }
+});
+for (const button of document.querySelectorAll('[data-command]')) {
+  button.addEventListener('mousedown', event => event.preventDefault());
+  button.addEventListener('click', () => {
+    const range = selectionRange;
+    editable.focus();
+    if (range && editable.contains(range.commonAncestorContainer)) {
+      const selection = getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+    }
+    document.execCommand('styleWithCSS', false, false);
+    document.execCommand(button.dataset.command, false, button.dataset.value || null);
+    save();
+  });
+}
+byId('prev').onclick = () => move(-1);
+byId('next').onclick = () => move(1);
+byId('add-slide').onclick = () => {
+  const slide = { id: 'sorbon-added-' + (businessSlides.length + 1), label: 'Slide', html: '' };
+  businessSlides.push(slide);
+  saved.extra = [...(Array.isArray(saved.extra) ? saved.extra : []), { id: slide.id }];
+  location.hash = slide.id;
+  render();
+  save();
+  editable.focus();
+};
+window.addEventListener('hashchange', render);
 window.addEventListener('keydown', event => {
-  if (!library.open || !simulations.open || deck.hidden) return;
+  if (event.target.isContentEditable || event.altKey || event.ctrlKey || event.metaKey) return;
   if (event.key === 'ArrowLeft') move(-1);
   if (event.key === 'ArrowRight') move(1);
 });
